@@ -1,15 +1,16 @@
-
 const ICONS = {
-  home: 'home',
-  profile: 'person',
-  settings: 'settings',
-  help: 'help-circle',
+  drawer: {
+    home: 'home-outline',
+    profile: 'person-outline',
+    settings: 'settings-outline',
+    help: 'help-circle-outline',
+  },
 
-  feed: 'newspaper',
-
-  explore: 'search',
-
-  notification: 'notifications',
+  tabs: {
+    feed: 'newspaper-outline',
+    explore: 'search-outline',
+    notifications: 'notifications-outline',
+  },
 };
 
 export default ICONS;
