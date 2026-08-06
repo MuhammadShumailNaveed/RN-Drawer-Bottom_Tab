@@ -5,27 +5,70 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Feed from '../screens/Feed';
 import Explore from '../screens/Explore';
 import Notifications from '../screens/Notifications';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 
+import COLORS from '../constants/colors';
+import ICONS from '../constants/icons';
 const Tab = createBottomTabNavigator();
 
 const BottomTabNavigator = () => {
   return (
-    <Tab.Navigator>
+<Tab.Navigator
+  screenOptions={{
+    headerShown: false,
 
-      <Tab.Screen
-        name="Feed"
-        component={Feed}
-      />
+    tabBarActiveTintColor: COLORS.primary,
 
-      <Tab.Screen
-        name="Explore"
-        component={Explore}
-      />
+    tabBarInactiveTintColor: COLORS.inactive,
 
-      <Tab.Screen
-        name="Notifications"
-        component={Notifications}
+    tabBarStyle: {
+      height: 65,
+      paddingBottom: 8,
+      paddingTop: 5,
+    },
+  }}>
+    <Tab.Screen
+  name="Feed"
+  component={Feed}
+  options={{
+    tabBarIcon: ({color, size}) => (
+      <Ionicons
+        name={ICONS.tabs.feed}
+        color={color}
+        size={size}
       />
+    ),
+  }}
+/>
+<Tab.Screen
+  name="Explore"
+  component={Explore}
+  options={{
+    tabBarIcon: ({color, size}) => (
+      <Ionicons
+        name={ICONS.tabs.explore}
+        color={color}
+        size={size}
+      />
+    ),
+  }}
+/>
+
+<Tab.Screen
+  name="Notifications"
+  component={Notifications}
+  options={{
+    tabBarBadge: 5,
+
+    tabBarIcon: ({color, size}) => (
+      <Ionicons
+        name={ICONS.tabs.notifications}
+        color={color}
+        size={size}
+      />
+    ),
+  }}
+/>
 
     </Tab.Navigator>
   );
